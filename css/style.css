@@ -1,0 +1,1715 @@
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+  /* Main brand colours */
+  --color-primary: #173D35;
+  --color-background: #F8F4EC;
+  --color-accent: #C65A3A;
+  --color-secondary: #D6A85F;
+  --color-text: #252820;
+
+  /* Supporting colours */
+  --color-muted: #6E746C;
+  --color-white: #FFFFFF;
+
+  /* Main content width */
+  --container-width: 1120px;
+
+  /* Reusable font families */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
+
+/* 2. BASIC RESET */
+
+/* Makes width and height calculations easier. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* 3. GENERAL PAGE STYLES */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+
+/* Removes the default underline from links. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* Makes images responsive by default. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* Keeps form controls consistent with the website typography. */
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+
+/* 4. REUSABLE CONTENT CONTAINER */
+
+/* Keeps content centred with a maximum width. */
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+
+/* 5. HEADER FOUNDATION */
+
+.site-header {
+  background-color: var(--color-background);
+  border-bottom: 1px solid rgba(37, 40, 32, 0.12);
+
+  padding-block: 1.25rem;
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Restaurant brand styling. */
+.brand {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.brand span {
+  color: var(--color-accent);
+}
+
+/* Navigation layout. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+
+/* 6. HERO FOUNDATION */
+
+.hero {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding-block: 7rem;
+  min-height: 460px;
+
+  display: flex;
+  align-items: center;
+}
+
+.hero__content {
+  width: 100%;
+}
+
+.hero__eyebrow,
+.section-eyebrow {
+  color: var(--color-accent);
+
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__eyebrow {
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: normal;
+  line-height: 1.1;
+
+  max-width: 750px;
+}
+
+.hero__description {
+  color: rgba(255, 255, 255, 0.85);
+
+  max-width: 550px;
+  margin-top: 1.5rem;
+}
+
+
+/* 7. BUTTON FOUNDATION */
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 4px;
+  padding: 0.9rem 1.4rem;
+
+  font-weight: bold;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.button--secondary {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: var(--color-white);
+}
+
+
+/* 8. GENERAL SECTION STYLING */
+
+.section {
+  padding-block: 5rem;
+}
+
+.section-heading {
+  max-width: 650px;
+}
+
+.section-eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+.section-heading h2 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: normal;
+  line-height: 1.2;
+
+  margin-bottom: 1rem;
+}
+
+.section-heading > p:last-child {
+  color: var(--color-muted);
+  max-width: 550px;
+}
+
+
+/* 9. FOOTER */
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding-block: 2rem;
+  text-align: center;
+
+  font-size: 0.85rem;
+}
+
+
+/* 10. ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+
+/* 11. MOBILE LAYOUT */
+
+@media (max-width: 650px) {
+
+  /* Stack the header elements on narrow screens. */
+  .site-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  /* Allow navigation links to wrap. */
+  .site-nav {
+    gap: 0.9rem;
+    width: 100%;
+  }
+
+  .site-nav a {
+    font-size: 0.8rem;
+  }
+
+  /* Reduce hero spacing on mobile. */
+  .hero {
+    min-height: 400px;
+    padding-block: 5rem;
+  }
+
+  /* Stack hero buttons if necessary. */
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+}
+
+
+/* 12. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* 1. IMPROVED HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background-color: var(--color-background);
+  border-bottom: 1px solid rgba(37, 40, 32, 0.1);
+
+  padding-block: 1.15rem;
+}
+
+/* Keep the brand, menu and navigation aligned. */
+.site-header .container {
+  position: relative;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
+}
+
+/* 2. NAVIGATION LINKS */
+
+.site-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  flex-wrap: nowrap;
+  gap: 1.6rem;
+
+  width: auto;
+}
+
+.site-nav a {
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+/* Colour change when hovering over a link. */
+.site-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* Special navigation button. */
+.site-nav .nav-cta {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 0.75rem 1.1rem;
+  border-radius: 4px;
+
+  transition: background-color 0.2s ease;
+}
+
+.site-nav .nav-cta:hover {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* 3. HAMBURGER MENU BUTTON */
+
+/* Hidden on larger screens. */
+.menu-toggle {
+  display: none;
+
+  background: none;
+  border: none;
+  padding: 0;
+
+  width: 42px;
+  height: 42px;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* The three lines of the hamburger icon. */
+.menu-toggle__line {
+  width: 25px;
+  height: 2px;
+
+  background-color: var(--color-primary);
+
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Turn the hamburger into an X when the menu opens. */
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 4. HERO SECTION */
+
+.hero {
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  min-height: 650px;
+  padding-block: 6rem;
+  
+  display: flex;
+  align-items: center;
+}
+
+/* Creates the two-column desktop layout. */
+.hero__grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 4rem;
+}
+
+/* Left side content. */
+.hero__content {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* Small text above the main heading. */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  color: var(--color-accent);
+
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  margin-bottom: 1.4rem;
+}
+
+/* Small decorative circle. */
+.hero__eyebrow-dot {
+  width: 8px;
+  height: 8px;
+
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* Main homepage heading. */
+.hero h1 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+
+  font-weight: normal;
+  line-height: 1.08;
+
+  max-width: 550px;
+}
+
+/* Highlight a specific word in the heading. */
+.hero h1 span {
+  color: var(--color-accent);
+}
+
+/* Supporting homepage description. */
+.hero__description {
+  color: var(--color-muted);
+
+  max-width: 450px;
+  margin-top: 1.5rem;
+
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* 5. HERO BUTTONS */
+
+.hero__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  align-items: center;
+  gap: 0.9rem;
+
+  margin-top: 2rem;
+}
+
+.hero .button {
+  min-height: 48px;
+  gap: 0.7rem;
+
+  padding: 0.85rem 1.15rem;
+  font-size: 0.88rem;
+}
+
+/* Primary button hover. */
+.hero .button--primary:hover {
+  background-color: var(--color-primary);
+}
+
+/* Secondary button appearance. */
+.hero .button--secondary {
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.hero .button--secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 6. SUPPORTING NOTE */
+
+.hero__note {
+  color: var(--color-muted);
+
+  font-size: 0.78rem;
+  margin-top: 2rem;
+}
+
+.hero__note span {
+  color: var(--color-accent);
+  padding-inline: 0.25rem;
+}
+
+/* 7. HERO PHOTOGRAPH */
+
+.hero__visual {
+  position: relative;
+  width: 100%;
+  height: 500px;
+}
+
+/* Give the image a polished appearance. */
+.hero__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 8px 100px 8px 8px;
+}
+
+/* Label displayed over the image. */
+.hero__image-label {
+  position: absolute;
+
+  left: -1.5rem;
+  bottom: 2rem;
+
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 1.2rem 1.5rem;
+  border-radius: 5px;
+}
+
+/* Small uppercase brand label. */
+.hero__image-label span {
+  color: var(--color-secondary);
+
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  font-weight: bold;
+}
+
+.hero__image-label p {
+  margin-top: 0.25rem;
+  font-family: var(--font-heading);
+}
+
+/* ========================================
+   8. TABLET AND MOBILE NAVIGATION
+   ======================================== */
+
+@media (max-width: 760px) {
+
+  /* Keep brand and hamburger button on the same row. */
+  .site-header .container {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Display the hamburger button. */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Hide navigation by default on smaller screens. */
+  .site-nav {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 1.15rem);
+
+    left: 0;
+    right: 0;
+
+    z-index: 1001;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+
+    background-color: var(--color-background);
+    border: 1px solid rgba(37, 40, 32, 0.12);
+
+    border-radius: 8px;
+    padding: 0.6rem;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Display the menu when JavaScript adds this class. */
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  /* Make individual links easier to tap. */
+  .site-nav a {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .site-nav .nav-cta {
+    text-align: center;
+    margin-top: 0.4rem;
+  }
+
+  /* Change the hero into one column. */
+  .hero {
+    min-height: auto;
+    padding-block: 4.5rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Allow content to use the full available width. */
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 9vw, 4rem);
+  }
+
+  /* Reduce image height on smaller screens. */
+  .hero__visual {
+    height: 380px;
+  }
+
+  /* Keep the image label inside the image area. */
+  .hero__image-label {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* 9. SMALL MOBILE SCREENS */
+
+@media (max-width: 420px) {
+
+  .hero {
+    padding-block: 3.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .button {
+    width: 100%;
+  }
+
+  .hero__visual {
+    height: 300px;
+  }
+
+  .hero__image {
+    border-top-right-radius: 65px;
+  }
+
+}
+
+
+/* ========================================
+   1. ABOUT SECTION
+   ======================================== */
+
+.about-section {
+  background-color: #FFFFFF;
+}
+
+/* Two-column About section layout. */
+.about-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 4rem;
+}
+
+/* Position the image and decorative label. */
+.about-image-wrap {
+  position: relative;
+
+  width: 100%;
+  height: 450px;
+}
+
+/* Restaurant photograph. */
+.about-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 8px 90px 8px 8px;
+}
+
+/* Decorative label displayed over the image. */
+.about-image-note {
+  position: absolute;
+
+  left: -1rem;
+  bottom: 1.5rem;
+
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 1rem 1.3rem;
+  border-radius: 5px;
+}
+
+/* Small heading inside the image label. */
+.about-image-note span {
+  color: var(--color-secondary);
+
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+.about-image-note p {
+  font-family: var(--font-heading);
+  margin-top: 0.3rem;
+}
+
+
+/* About text content. */
+.about-content {
+  max-width: 520px;
+}
+
+.about-content h2 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: normal;
+  line-height: 1.2;
+
+  margin-bottom: 1.3rem;
+}
+
+.about-content > p:not(.section-eyebrow) {
+  color: var(--color-muted);
+
+  font-size: 0.95rem;
+  line-height: 1.9;
+
+  margin-bottom: 1rem;
+}
+
+
+/* Small highlights beneath the About text. */
+.about-highlights {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  margin-block: 2rem;
+  padding-block: 1.3rem;
+
+  border-top: 1px solid rgba(37, 40, 32, 0.15);
+  border-bottom: 1px solid rgba(37, 40, 32, 0.15);
+}
+
+.about-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.about-highlight strong {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.about-highlight span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+
+/* ========================================
+   2. MENU SECTION
+   ======================================== */
+
+.menu-section {
+  background-color: var(--color-background);
+}
+
+/* Centre the menu introduction. */
+.menu-heading {
+  max-width: 650px;
+  margin-inline: auto;
+
+  text-align: center;
+}
+
+.menu-heading > p:last-child {
+  margin-inline: auto;
+}
+
+
+/* ========================================
+   3. MENU FILTER BUTTONS
+   ======================================== */
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 0.75rem;
+  margin-block: 2.5rem;
+}
+
+/* Default appearance of filter buttons. */
+.menu-filter {
+  background-color: transparent;
+  color: var(--color-primary);
+
+  border: 1px solid rgba(23, 61, 53, 0.35);
+  border-radius: 30px;
+
+  padding: 0.7rem 1.2rem;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Change the button's appearance when hovered. */
+.menu-filter:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(23, 61, 53, 0.08);
+}
+
+/* Appearance of the selected category. */
+.menu-filter.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  border-color: var(--color-primary);
+}
+
+
+/* ========================================
+   4. MENU GRID
+   ======================================== */
+
+.menu-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+
+/* Each individual menu card. */
+.menu-card {
+  background-color: #FFFFFF;
+
+  border: 1px solid rgba(37, 40, 32, 0.1);
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Subtle card hover effect. */
+.menu-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 12px 30px rgba(37, 40, 32, 0.09);
+}
+
+/* Hide cards excluded by the active filter. */
+.menu-card[hidden] {
+  display: none;
+}
+
+
+/* Menu food photographs. */
+.menu-card__image {
+  display: block;
+
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+}
+
+
+/* Content beneath the photograph. */
+.menu-card__content {
+  padding: 1.3rem;
+}
+
+
+/* Dish title and price. */
+.menu-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.menu-card__top h3 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+
+/* Food price. */
+.menu-card__price {
+  color: var(--color-accent);
+
+  font-size: 0.9rem;
+  font-weight: bold;
+
+  white-space: nowrap;
+}
+
+/* Food description. */
+.menu-card__content > p {
+  color: var(--color-muted);
+
+  font-size: 0.86rem;
+  line-height: 1.7;
+
+  margin-bottom: 1rem;
+}
+
+
+/* Small category label on the card. */
+.menu-card__tag {
+  display: inline-block;
+
+  background-color: rgba(214, 168, 95, 0.17);
+  color: var(--color-primary);
+
+  padding: 0.35rem 0.7rem;
+  border-radius: 30px;
+
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+
+/* Menu item count message. */
+.menu-status {
+  color: var(--color-muted);
+
+  text-align: center;
+  font-size: 0.82rem;
+
+  margin-top: 1.5rem;
+}
+
+
+/* ========================================
+   5. RESPONSIVE LAYOUT
+   ======================================== */
+
+@media (max-width: 900px) {
+
+  /* Reduce spacing between About columns. */
+  .about-grid {
+    gap: 2.5rem;
+  }
+
+  /* Two menu columns at medium screen sizes. */
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 760px) {
+
+  /* Stack the About image above its text. */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-image-wrap {
+    height: 380px;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  /* One menu card per row on small screens. */
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card__image {
+    height: 230px;
+  }
+
+  .menu-filters {
+    gap: 0.5rem;
+  }
+
+  .menu-filter {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .about-highlights {
+    gap: 0.6rem;
+  }
+
+  .about-image-wrap {
+    height: 300px;
+  }
+
+}
+
+/* ========================================
+   FOOD GALLERY
+   ======================================== */
+
+
+/* Gallery section background. */
+.gallery-section {
+  background-color: #FFFFFF;
+}
+
+/* Centre the gallery introduction. */
+.gallery-heading {
+  max-width: 650px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.gallery-heading > p:last-child {
+  margin-inline: auto;
+}
+
+
+/* Create a three-column gallery. */
+.gallery-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-auto-rows: 220px;
+  gap: 1rem;
+
+  margin-top: 3rem;
+}
+
+
+/* Individual gallery image containers. */
+.gallery-item {
+  position: relative;
+
+  overflow: hidden;
+  border-radius: 7px;
+
+  min-width: 0;
+}
+
+
+/* Gallery images. */
+.gallery-item img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+
+/* Dark gradient makes captions easier to read. */
+.gallery-item::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    transparent 65%
+  );
+}
+
+
+/* Caption positioned over the image. */
+.gallery-item figcaption {
+  position: absolute;
+
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.2rem;
+
+  z-index: 1;
+  color: #FFFFFF;
+}
+
+
+/* Small caption label. */
+.gallery-item figcaption span {
+  color: var(--color-secondary);
+
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+
+/* Gallery item title. */
+.gallery-item figcaption h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: normal;
+
+  margin-top: 0.25rem;
+}
+
+
+/* Slight zoom when hovering over photographs. */
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+
+/* Keyboard users should also receive a visible focus state
+   if we later make gallery items interactive. */
+.gallery-item:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* Tablet gallery. */
+@media (max-width: 900px) {
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 210px;
+  }
+
+}
+
+
+/* Mobile gallery. */
+@media (max-width: 520px) {
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+    gap: 0.8rem;
+  }
+
+  .gallery-item figcaption h3 {
+    font-size: 1.15rem;
+  }
+
+}
+
+
+/* ========================================
+   DAY 38: VISIT US AND CONTACT
+   ======================================== */
+
+
+/* Contact section background. */
+.visit-section {
+  background-color: var(--color-background);
+}
+
+
+/* Two-column contact layout. */
+.visit-grid {
+  display: grid;
+
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+
+  gap: 4rem;
+}
+
+
+/* Left-side content. */
+.visit-content {
+  max-width: 560px;
+}
+
+
+/* Main contact heading. */
+.visit-content h2 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: normal;
+  line-height: 1.2;
+
+  margin-bottom: 1rem;
+}
+
+
+/* Supporting contact text. */
+.visit-description {
+  color: var(--color-muted);
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+
+  margin-bottom: 2rem;
+}
+
+
+/* Individual contact information rows. */
+.visit-detail {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  margin-bottom: 1.7rem;
+}
+
+
+/* Numbered contact icons. */
+.visit-detail__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  background-color: rgba(23, 61, 53, 0.09);
+  color: var(--color-primary);
+
+  border-radius: 50%;
+
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+
+/* Contact detail headings. */
+.visit-detail h3 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+
+  margin-bottom: 0.25rem;
+}
+
+
+/* Contact detail main information. */
+.visit-detail p {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+
+/* Small clarification text. */
+.visit-detail small {
+  display: block;
+
+  color: var(--color-muted);
+  font-size: 0.75rem;
+
+  line-height: 1.6;
+  margin-top: 0.25rem;
+}
+
+
+/* Email text spacing. */
+.visit-email {
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+
+
+/* WhatsApp contact button. */
+.whatsapp-link {
+  margin-top: 0.5rem;
+}
+
+
+/* Visual treatment when the WhatsApp number is not configured. */
+.whatsapp-link[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* Note beneath the WhatsApp button. */
+.contact-note {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+
+  line-height: 1.6;
+  margin-top: 0.8rem;
+  max-width: 350px;
+}
+
+
+/* ========================================
+   OPENING HOURS CARD
+   ======================================== */
+
+.hours-card {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 2.5rem;
+  border-radius: 8px;
+}
+
+
+/* Small card heading. */
+.hours-card__eyebrow {
+  color: var(--color-secondary);
+
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  margin-bottom: 0.8rem;
+}
+
+
+/* Main card title. */
+.hours-card h3 {
+  color: var(--color-white);
+
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: normal;
+
+  margin-bottom: 0.7rem;
+}
+
+
+/* Card description. */
+.hours-card__description {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 0.85rem;
+  line-height: 1.7;
+
+  margin-bottom: 1.8rem;
+}
+
+
+/* Weekly opening hours. */
+.hours-list {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Individual opening-hours row. */
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  padding-block: 1rem;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  font-size: 0.8rem;
+}
+
+
+/* Day of the week. */
+.hours-row span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* Opening time. */
+.hours-row strong {
+  color: var(--color-secondary);
+
+  text-align: right;
+  font-size: 0.78rem;
+}
+
+
+/* Sample-hours clarification. */
+.hours-note {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 0.72rem;
+  line-height: 1.6;
+
+  margin-top: 1.5rem;
+}
+
+
+/* Responsive contact layout. */
+@media (max-width: 900px) {
+
+  .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .visit-content {
+    max-width: 100%;
+  }
+
+}
+
+
+/* Small-screen adjustments. */
+@media (max-width: 520px) {
+
+  .hours-card {
+    padding: 1.5rem;
+  }
+
+  .hours-row {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .hours-row strong {
+    text-align: left;
+  }
+
+  .whatsapp-link {
+    width: 100%;
+  }
+
+}
+
+
+/* ========================================
+    WEBSITE FOOTER
+   ======================================== */
+
+
+/* Main footer background. */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding-top: 4rem;
+  text-align: left;
+}
+
+
+/* Three-column footer layout. */
+.footer-content {
+  display: grid;
+
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 3rem;
+
+  padding-bottom: 3rem;
+}
+
+
+/* Footer brand. */
+.footer-logo {
+  display: inline-block;
+
+  color: var(--color-white);
+
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: bold;
+
+  margin-bottom: 1rem;
+}
+
+.footer-logo span {
+  color: var(--color-secondary);
+}
+
+
+/* Footer brand description. */
+.footer-brand p {
+  color: rgba(255, 255, 255, 0.7);
+
+  max-width: 300px;
+
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+
+/* Footer column headings. */
+.footer-navigation h3,
+.footer-contact h3 {
+  color: var(--color-secondary);
+
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: normal;
+
+  margin-bottom: 1.1rem;
+}
+
+
+/* Navigation column. */
+.footer-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.footer-navigation a {
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 0.84rem;
+
+  transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover {
+  color: var(--color-secondary);
+}
+
+
+/* Contact column. */
+.footer-contact p {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 0.84rem;
+  line-height: 1.7;
+
+  margin-bottom: 0.65rem;
+}
+
+.footer-contact a {
+  display: inline-block;
+
+  color: var(--color-secondary);
+
+  font-size: 0.85rem;
+  font-weight: bold;
+
+  margin-top: 0.5rem;
+}
+
+
+/* Bottom copyright section. */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-block: 1.3rem;
+}
+
+.footer-bottom .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+
+/* Tablet adjustments. */
+@media (max-width: 800px) {
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* Mobile adjustments. */
+@media (max-width: 520px) {
+
+  .site-footer {
+    padding-top: 3rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
