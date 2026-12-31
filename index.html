@@ -9,48 +9,60 @@
   <!-- Makes the website adapt to mobile screen sizes. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- A short description for search engines and previews. -->
+  <!-- Updated description for the Rosewood Studio salon demo. -->
   <meta
     name="description"
-    content="Discover Palm & Pepper, a modern Nigerian dining experience serving fresh flavours and delicious meals."
+    content="Rosewood Studio is a demo hair, nail and beauty salon website featuring services, sample prices, a gallery and opening hours. Demo site, not a real business."
   >
 
-  <!-- Open Graph metadata for social sharing. -->
-<meta property="og:type" content="website">
+  <!-- Open Graph metadata updated for Rosewood Studio social sharing. -->
+  <meta property="og:type" content="website">
 
-<meta
-  property="og:title"
-  content="Palm & Pepper | Modern Nigerian Dining"
->
+  <meta
+    property="og:title"
+    content="Rosewood Studio | Hair, Nails & Beauty Salon"
+  >
 
-<meta
-  property="og:description"
-  content="Explore delicious Nigerian-inspired meals and a warm dining experience at Palm & Pepper."
->
+  <meta
+    property="og:description"
+    content="Explore hair wash, pedicure, manicure, braids and gele tying at Rosewood Studio. Demo site, not a real business."
+  >
 
-<!-- Expected public deployment URL. -->
-<meta
-  property="og:url"
-  content="https://rildo-tola.github.io/pnp-restaurant/"
->
+  <!-- New public deployment URL for the salon demo. -->
+  <meta
+    property="og:url"
+    content="https://rildo-tola.github.io/salon-demo/"
+  >
 
-<!-- Main photograph used when sharing the website. -->
-<meta
-  property="og:image"
-  content="https://rildo-tola.github.io/pnp-restaurant/images/hero-food.jpg"
->
+  <!-- Main salon photograph used when sharing the website. -->
+  <meta
+    property="og:image"
+    content="https://rildo-tola.github.io/salon-demo/images/hero.jpg"
+  >
 
-<!-- Twitter/X sharing preview. -->
-<meta
-  name="twitter:card"
-  content="summary_large_image"
->
+  <!-- Twitter/X sharing preview tags updated for Rosewood Studio. -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta
+    name="twitter:title"
+    content="Rosewood Studio | Hair, Nails & Beauty Salon"
+  >
+  <meta
+    name="twitter:description"
+    content="Explore hair wash, pedicure, manicure, braids and gele tying at Rosewood Studio. Demo site, not a real business."
+  >
+  <meta
+    name="twitter:image"
+    content="https://rildo-tola.github.io/salon-demo/images/hero.jpg"
+  >
 
-  <!-- Sets the browser tab colour on supported devices. -->
-  <meta name="theme-color" content="#173D35">
+  <!-- Browser tab theme colour matching the rosewood primary variable. -->
+  <meta name="theme-color" content="#7D4B45">
 
-  <!-- The text displayed in the browser tab. -->
-  <title>Palm & Pepper | Modern Nigerian Dining</title>
+  <!-- Updated browser tab title for Rosewood Studio. -->
+  <title>Rosewood Studio | Hair, Nails &amp; Beauty Salon</title>
+
+<!-- Loads the two fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
 
   <!-- Connects our external CSS stylesheet to this HTML page. -->
   <link rel="stylesheet" href="css/style.css">
@@ -60,13 +72,13 @@
 </head>
 
 <body> 
-<!-- HEADER: Contains the restaurant brand and navigation. -->
+<!-- HEADER: Contains the salon brand and navigation. -->
 <header class="site-header">
   <div class="container">
 
-    <!-- Restaurant logo/brand. -->
-    <a class="brand" href="#home" aria-label="Palm and Pepper home">
-      Palm <span>&amp;</span> Pepper
+    <!-- Updated brand logo for Rosewood Studio. -->
+    <a class="brand" href="#home" aria-label="Rosewood Studio home">
+      Rosewood <span>Studio</span>
     </a>
 
     <!-- Mobile navigation button. -->
@@ -84,18 +96,17 @@
       <span class="menu-toggle__line"></span>
     </button>
 
-    <!-- Main navigation links. -->
+    <!-- Main navigation links updated to match the four salon sections (About removed). -->
     <nav class="site-nav" id="siteNav" aria-label="Main navigation">
 
       <a href="#home">Home</a>
-      <a href="#about">Our Experience</a>
-      <a href="#menu">Menu</a>
+      <a href="#services">Services</a>
       <a href="#gallery">Gallery</a>
-      <a href="#contact">Visit Us</a>
+      <a href="#contact">Location &amp; Hours</a>
 
-      <!-- A more prominent navigation action. -->
-      <a href="#menu" class="nav-cta">
-        Explore Menu
+      <!-- Prominent navigation action pointing to the services list. -->
+      <a href="#services" class="nav-cta">
+        View Services
       </a>
 
     </nav>
@@ -108,152 +119,57 @@
   <main>
 
    
-<!-- HOME SECTION: Main introduction to the restaurant. -->
+<!-- HOME SECTION: Left-aligned hero with nude pink background, cocoa text, and one large salon photo. -->
 <section class="hero" id="home">
 
   <div class="container hero__grid">
 
-    <!-- LEFT SIDE: Main introduction and buttons. -->
+    <!-- LEFT SIDE: Left-aligned introduction, actions and demo label. -->
     <div class="hero__content">
 
       <p class="hero__eyebrow">
-        <span class="hero__eyebrow-dot"></span>
-        Modern Nigerian dining
+        Demo site, not a real business
       </p>
 
       <h1>
-        That Naija <span>taste!</span>
+        Calm beauty, made for you at <span>Rosewood Studio.</span>
       </h1>
 
       <p class="hero__description">
-        Experience familiar Nigerian flavours,
-        freshly prepared meals and a warm atmosphere
-        made for sharing good moments.
+        Thoughtful hair care, neat braids, relaxing manicures and pedicures,
+        and polished gele tying in a warm, welcoming space.
       </p>
 
-      <!-- Main action buttons. -->
+      <!-- Main action buttons (arrows removed). -->
       <div class="hero__actions">
 
-        <a href="#menu" class="button button--primary">
-          Explore Our Menu
-          <span aria-hidden="true">&rarr;</span>
+        <a href="#services" class="button button--primary">
+          View Services &amp; Prices
         </a>
 
-        <a href="#about" class="button button--secondary">
-          Discover Our Story
+        <a href="#contact" class="button button--secondary">
+          Location &amp; Hours
         </a>
 
       </div>
 
-      <!-- Small supporting message. -->
+      <!-- Supporting note in normal sentence case. -->
       <p class="hero__note">
-        Fresh flavours <span>•</span>
-        Beautifully prepared <span>•</span>
-        Made to share
+        Hair care, nails, braids and gele tying
       </p>
 
     </div>
 
-    <!-- RIGHT SIDE: Restaurant food photograph. -->
+    <!-- RIGHT SIDE: Single large hero photograph without overlay label. -->
     <div class="hero__visual">
 
       <img
-        src="images/jollof-rice.jpg"
-        alt="A freshly prepared Nigerian meal served with grilled chicken and plantain"
+        src="images/hero.jpg"
+        alt="Inside Rosewood Studio salon with warm, welcoming styling stations"
         class="hero__image"
         fetchpriority="high"
       >
 
-      <!-- Decorative label placed over the photograph. -->
-      <div class="hero__image-label">
-
-        <span>PALM &amp; PEPPER</span>
-        <p>Good food, great memories.</p>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-    
-<!-- ABOUT SECTION: Introduces the restaurant and its story. -->
-<section class="section about-section" id="about">
-
-  <div class="container about-grid">
-
-    <!-- LEFT SIDE: Restaurant photograph. -->
-    <div class="about-image-wrap">
-
-      <img
-        src="images/restaurant.jpg"
-        alt="Warm and welcoming restaurant dining interior"
-        class="about-image"
-        loading="lazy"
-      >
-
-      <!-- Small label displayed over the image. -->
-      <div class="about-image-note">
-        <span>PALM &amp; PEPPER</span>
-        <p>Made for good moments.</p>
-      </div>
-
-    </div>
-
-
-    <!-- RIGHT SIDE: Restaurant story. -->
-    <div class="about-content">
-
-      <p class="section-eyebrow">A little about us</p>
-
-      <h2>
-        Familiar flavours, a fresh experience.
-      </h2>
-
-      <p>
-        At Palm &amp; Pepper, we believe that good food
-        brings people together. Our restaurant celebrates
-        the rich flavours and traditions of Nigerian cuisine
-        while creating a welcoming space for everyone.
-      </p>
-
-      <p>
-        From smoky jollof rice to freshly prepared local
-        favourites, every dish is inspired by the meals
-        we know and love.
-      </p>
-
-
-      <!-- Three small highlights. -->
-      <div class="about-highlights">
-
-        <div class="about-highlight">
-          <strong>Fresh</strong>
-          <span>Ingredients</span>
-        </div>
-
-        <div class="about-highlight">
-          <strong>Local</strong>
-          <span>Flavours</span>
-        </div>
-
-        <div class="about-highlight">
-          <strong>Warm</strong>
-          <span>Hospitality</span>
-        </div>
-
-      </div>
-
-
-      <!-- Link visitors to the menu. -->
-      <a href="#menu" class="button button--primary">
-        Discover Our Menu
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-
     </div>
 
   </div>
@@ -262,273 +178,62 @@
 
 
 
-    
-<!-- MENU SECTION: Displays the restaurant's food and drinks. -->
-<section class="section menu-section" id="menu">
+<!-- SERVICES AND PRICES SECTION: Simple dotted-line list replacing cards and filters. -->
+<section class="section services-section" id="services">
 
   <div class="container">
 
-    <!-- Menu introduction. -->
-    <div class="section-heading menu-heading">
+    <!-- Services introduction (normal sentence case, no all-caps eyebrow). -->
+    <div class="section-heading services-heading">
 
-      <p class="section-eyebrow">Something delicious</p>
+      <p class="section-eyebrow">Services and prices</p>
 
-      <h2>Made fresh, served with heart.</h2>
+      <h2>Simple care, clear pricing.</h2>
 
       <p>
-        Discover some of our favourite dishes,
-        prepared with fresh ingredients and plenty of flavour.
+        Browse our core salon treatments below. All prices shown are
+        sample figures for this demonstration site.
       </p>
 
     </div>
 
-
-    <!-- MENU FILTER BUTTONS -->
-
-    <div
-      class="menu-filters"
-      role="group"
-      aria-label="Filter menu items by category"
-    >
-
-      <button
-        class="menu-filter is-active"
-        type="button"
-        data-filter="all"
-        aria-pressed="true"
-      >
-        All
-      </button>
-
-      <button
-        class="menu-filter"
-        type="button"
-        data-filter="main"
-        aria-pressed="false"
-      >
-        Main Meals
-      </button>
-
-      <button
-        class="menu-filter"
-        type="button"
-        data-filter="small-chops"
-        aria-pressed="false"
-      >
-        Small Chops
-      </button>
-
-      <button
-        class="menu-filter"
-        type="button"
-        data-filter="drinks"
-        aria-pressed="false"
-      >
-        Drinks
-      </button>
-
-    </div>
-
-
-    <!-- FOOD MENU CARDS -->
-
-    <div class="menu-grid" id="menuGrid">
-
-
-      <!-- MENU ITEM 1 -->
-      <article class="menu-card" data-category="main">
-
-        <img
-          src="images/jollof-rice.jpg"
-          alt="Jollof rice served with grilled chicken"
-          class="menu-card__image"
-          loading="lazy"
-        >
-
-        <div class="menu-card__content">
-
-          <div class="menu-card__top">
-
-            <h3>Smoky Jollof &amp; Grilled Chicken</h3>
-
-            <span class="menu-card__price">₦8,500</span>
-
-          </div>
-
-          <p>
-            Smoky party-style jollof rice served with
-            tender grilled chicken and fresh vegetables.
-          </p>
-
-          <span class="menu-card__tag">Main Meal</span>
-
-        </div>
-
-      </article>
-
-
-      <!-- MENU ITEM 2 -->
-      <article class="menu-card" data-category="main">
-
-        <img
-          src="images/ofada.jpg"
-          alt="Ofada rice served with traditional pepper sauce"
-          class="menu-card__image"
-          loading="lazy"
-        >
-
-        <div class="menu-card__content">
-
-          <div class="menu-card__top">
-
-            <h3>Ofada Rice &amp; Ayamase</h3>
-
-            <span class="menu-card__price">₦9,500</span>
-
-          </div>
-
-          <p>
-            Local ofada rice paired with rich,
-            traditional green pepper sauce.
-          </p>
-
-          <span class="menu-card__tag">Main Meal</span>
-
-        </div>
-
-      </article>
-
-
-      <!-- MENU ITEM 3 -->
-      <article class="menu-card" data-category="main">
-
-        <img
-          src="images/efo-riro.jpg"
-          alt="Traditional efo riro served with swallow"
-          class="menu-card__image"
-          loading="lazy"
-        >
-
-        <div class="menu-card__content">
-
-          <div class="menu-card__top">
-
-            <h3>Efo Riro &amp; Swallow</h3>
-
-            <span class="menu-card__price">₦7,500</span>
-
-          </div>
-
-          <p>
-            Rich vegetable soup prepared with
-            traditional ingredients and your choice of swallow.
-          </p>
-
-          <span class="menu-card__tag">Main Meal</span>
-
-        </div>
-
-      </article>
-
-
-      <!-- MENU ITEM 4 -->
-      <article class="menu-card" data-category="small-chops">
-
-        <img
-          src="images/suya-platter.jpg"
-          alt="Spicy grilled beef suya served on a platter"
-          class="menu-card__image"
-          loading="lazy"
-        >
-
-        <div class="menu-card__content">
-
-          <div class="menu-card__top">
-
-            <h3>Beef Suya Platter</h3>
-
-            <span class="menu-card__price">₦10,500</span>
-
-          </div>
-
-          <p>
-            Spicy grilled beef served with fresh onions,
-            tomatoes and our signature spice blend.
-          </p>
-
-          <span class="menu-card__tag">Small Chops</span>
-
-        </div>
-
-      </article>
-
-
-      <!-- MENU ITEM 5 -->
-      <article class="menu-card" data-category="drinks">
-
-        <img
-          src="images/zobo.jpg"
-          alt="A chilled glass of zobo drink"
-          class="menu-card__image"
-          loading="lazy"
-        >
-
-        <div class="menu-card__content">
-
-          <div class="menu-card__top">
-
-            <h3>Fresh Zobo</h3>
-
-            <span class="menu-card__price">₦2,000</span>
-
-          </div>
-
-          <p>
-            A refreshing chilled hibiscus drink
-            with a delicious blend of natural flavours.
-          </p>
-
-          <span class="menu-card__tag">Drinks</span>
-
-        </div>
-
-      </article>
-
-          <article class="menu-card" data-category="main">
-
-        <img
-          src="images/jollof-spaghetti.jpg"
-          alt="Jollof spaghetti with grilled chicken"
-          class="menu-card__image"
-          loading="lazy"
-        >
-
-        <div class="menu-card__content">
-
-          <div class="menu-card__top">
-
-            <h3>Jollof Spaghetti</h3>
-
-            <span class="menu-card__price">₦7,500</span>
-
-          </div>
-
-          <p>
-            A delicious twist on the classic jollof rice, served with spaghetti and grilled chicken.
-          </p>
-
-          <span class="menu-card__tag">Main Meal</span>
-
-        </div>
-
-      </article>
-
-    </div>
-
-
-    <!-- Announces how many items are currently displayed. -->
-    <p class="menu-status" id="menuStatus" aria-live="polite">
-      Showing all menu items.
+    <!-- Simple list: service name on the left, dotted leader line, price on the right. -->
+    <ul class="services-list" aria-label="Salon services and sample prices">
+
+      <li class="service-item">
+        <span class="service-item__name">Hair wash</span>
+        <span class="service-item__dots" aria-hidden="true"></span>
+        <span class="service-item__price">₦5,000</span>
+      </li>
+
+      <li class="service-item">
+        <span class="service-item__name">Pedicure</span>
+        <span class="service-item__dots" aria-hidden="true"></span>
+        <span class="service-item__price">₦8,000</span>
+      </li>
+
+      <li class="service-item">
+        <span class="service-item__name">Manicure</span>
+        <span class="service-item__dots" aria-hidden="true"></span>
+        <span class="service-item__price">₦6,000</span>
+      </li>
+
+      <li class="service-item">
+        <span class="service-item__name">Braids</span>
+        <span class="service-item__dots" aria-hidden="true"></span>
+        <span class="service-item__price">₦18,000</span>
+      </li>
+
+      <li class="service-item">
+        <span class="service-item__name">Gele tying</span>
+        <span class="service-item__dots" aria-hidden="true"></span>
+        <span class="service-item__price">₦7,500</span>
+      </li>
+
+    </ul>
+
+    <p class="services-note">
+      Demo site, not a real business. Sample prices only.
     </p>
 
   </div>
@@ -537,8 +242,7 @@
 
 
 
-    
-<!-- GALLERY SECTION: Showcases restaurant food and atmosphere. -->
+<!-- GALLERY SECTION: Showcases the salon interior and each service photo. -->
 <section class="section gallery-section" id="gallery">
 
   <div class="container">
@@ -546,118 +250,118 @@
     <!-- Gallery introduction. -->
     <div class="section-heading gallery-heading">
 
-      <p class="section-eyebrow">A visual taste</p>
+      <p class="section-eyebrow">Gallery</p>
 
-      <h2>A little taste of Palm &amp; Pepper.</h2>
+      <h2>A look inside Rosewood Studio.</h2>
 
       <p>
-        From freshly prepared meals to our welcoming atmosphere,
-        here's a glimpse of the experience waiting for you.
+        Explore our salon space and a glimpse of the hair, nail
+        and gele styling services available in this demo.
       </p>
 
     </div>
 
 
-    <!-- Gallery photographs. -->
+    <!-- Gallery photographs (uses all 6 remaining images in the images folder). -->
     <div class="gallery-grid">
 
-      <!-- Gallery item 1. -->
+      <!-- Gallery item 1: Salon interior. -->
       <figure class="gallery-item">
 
         <img
-          src="images/restaurant.jpg"
-          alt="Warm and welcoming Palm and Pepper restaurant interior"
+          src="images/salon%20interior.jpg"
+          alt="Warm and tidy interior of Rosewood Studio salon"
           loading="lazy"
         >
 
         <figcaption>
-          <span>THE EXPERIENCE</span>
-          <h3>A place to gather</h3>
+          <span>The space</span>
+          <h3>Salon interior</h3>
         </figcaption>
 
       </figure>
 
 
-      <!-- Gallery item 2. -->
+      <!-- Gallery item 2: Hair wash. -->
       <figure class="gallery-item">
 
         <img
-          src="images/jollof-rice.jpg"
-          alt="Nigerian jollof rice served with grilled chicken"
+          src="images/hair%20wash.jpg"
+          alt="Relaxing hair wash service at the salon basin"
           loading="lazy"
         >
 
         <figcaption>
-          <span>OUR FAVOURITES</span>
-          <h3>Smoky jollof</h3>
+          <span>Hair care</span>
+          <h3>Hair wash</h3>
         </figcaption>
 
       </figure>
 
 
-      <!-- Gallery item 3. -->
+      <!-- Gallery item 3: Pedicure. -->
       <figure class="gallery-item">
 
         <img
-          src="images/ofada.jpg"
-          alt="Ofada rice served with traditional pepper sauce"
+          src="images/pedicure.jpg"
+          alt="Fresh pedicure nail care treatment"
           loading="lazy"
         >
 
         <figcaption>
-          <span>LOCAL FLAVOURS</span>
-          <h3>Ofada and ayamase</h3>
+          <span>Nail care</span>
+          <h3>Pedicure</h3>
         </figcaption>
 
       </figure>
 
 
-      <!-- Gallery item 4. -->
+      <!-- Gallery item 4: Manicure. -->
       <figure class="gallery-item">
 
         <img
-          src="images/efo-riro.jpg"
-          alt="Traditional Nigerian efo riro and swallow"
+          src="images/manicure.jpg"
+          alt="Neat manicure service with polished nails"
           loading="lazy"
         >
 
         <figcaption>
-          <span>MADE WITH HEART</span>
-          <h3>Traditional favourites</h3>
+          <span>Nail care</span>
+          <h3>Manicure</h3>
         </figcaption>
 
       </figure>
 
 
-      <!-- Gallery item 5. -->
+      <!-- Gallery item 5: Braids. -->
       <figure class="gallery-item">
 
         <img
-          src="images/suya-platter.jpg"
-          alt="A freshly prepared beef suya platter"
+          src="images/box%20braids.jpg"
+          alt="Neat box braids hairstyle"
           loading="lazy"
         >
 
         <figcaption>
-          <span>FRESH FROM THE GRILL</span>
-          <h3>Suya platter</h3>
+          <span>Styling</span>
+          <h3>Braids</h3>
         </figcaption>
 
       </figure>
 
 
-      <!-- Gallery item 6. -->
+      <!-- Gallery item 6: Gele tying. -->
       <figure class="gallery-item">
 
         <img
-          src="images/zobo.jpg"
-          alt="A refreshing glass of chilled zobo drink"
+          src="images/gele.jpg"
+          alt="Neatly tied traditional gele headwrap"
           loading="lazy"
         >
 
         <figcaption>
-          <span>SOMETHING REFRESHING</span>
-          <h3>Fresh zobo</h3>
+          <span>Occasions</span>
+          <h3>Gele tying</h3>
         </figcaption>
 
       </figure>
@@ -670,66 +374,54 @@
 
 
 
-    
-<!-- VISIT US SECTION: Location, opening hours and contact. -->
+<!-- LOCATION AND HOURS SECTION: Sample address, contact details and opening hours. -->
 <section class="section visit-section" id="contact">
 
   <div class="container visit-grid">
 
-    <!-- LEFT SIDE: Restaurant contact information. -->
+    <!-- LEFT SIDE: Salon contact information (01/02 markers removed). -->
     <div class="visit-content">
 
-      <p class="section-eyebrow">Come say hello</p>
+      <p class="section-eyebrow">Location and hours</p>
 
-      <h2>There's always a seat for you.</h2>
+      <h2>Plan your visit.</h2>
 
       <p class="visit-description">
-        Whether you're stopping by for a quick meal
-        or enjoying time with friends and family,
-        we'd love to welcome you.
+        Stop by for a hair wash, fresh nails, braids or gele tying.
+        All contact details below are sample placeholders.
       </p>
 
 
-      <!-- LOCATION INFORMATION. -->
+      <!-- LOCATION INFORMATION (01 marker removed). -->
       <div class="visit-detail">
 
-        <span class="visit-detail__icon" aria-hidden="true">
-          01
-        </span>
-
         <div>
-          <h3>Our Location</h3>
+          <h3>Location</h3>
 
           <p>Lekki, Lagos, Nigeria</p>
 
           <small>
-            Sample location for this demonstration.
-            Replace with a verified street address before launch.
+            Demo site, not a real business. Sample location only.
           </small>
         </div>
 
       </div>
 
 
-      <!-- CONTACT INFORMATION. -->
+      <!-- CONTACT INFORMATION (02 marker removed). -->
       <div class="visit-detail">
 
-        <span class="visit-detail__icon" aria-hidden="true">
-          02
-        </span>
-
         <div>
-          <h3>Get in Touch</h3>
+          <h3>Get in touch</h3>
 
           <p>+234 XXX XXX XXXX</p>
 
           <small>
-            Sample phone number — replace with the restaurant's
-            approved contact number.
+            Sample phone number for demonstration only.
           </small>
 
           <p class="visit-email">
-            hello@palmandpepper.example
+            hello@rosewoodstudio.example
           </p>
 
           <small>
@@ -740,19 +432,18 @@
       </div>
 
 
-      <!-- WHATSAPP CONTACT BUTTON. -->
+      <!-- WHATSAPP CONTACT BUTTON (arrow removed; number stays empty in JS). -->
       <a
         href="#contact"
         class="button button--primary whatsapp-link"
         data-whatsapp-link
       >
-        Chat with Us on WhatsApp
-        <span aria-hidden="true">&rarr;</span>
+        Chat on WhatsApp
       </a>
 
       <p class="contact-note">
-        WhatsApp contact will be activated once an approved
-        restaurant number is configured.
+        WhatsApp contact stays inactive until a real salon number
+        is added to <code>js/main.js</code>.
       </p>
 
     </div>
@@ -761,12 +452,12 @@
     <!-- RIGHT SIDE: OPENING HOURS CARD. -->
     <aside class="hours-card">
 
-      <p class="hours-card__eyebrow">Plan Your Visit</p>
+      <p class="hours-card__eyebrow">Opening hours</p>
 
-      <h3>Opening Hours</h3>
+      <h3>When to visit</h3>
 
       <p class="hours-card__description">
-        Find a convenient time to enjoy a meal with us.
+        Sample weekly opening hours for this salon demonstration.
       </p>
 
 
@@ -775,24 +466,23 @@
 
         <div class="hours-row">
           <span>Monday – Friday</span>
-          <strong>10:00 AM – 10:00 PM</strong>
+          <strong>9:00 AM – 7:00 PM</strong>
         </div>
 
         <div class="hours-row">
           <span>Saturday</span>
-          <strong>10:00 AM – 11:00 PM</strong>
+          <strong>9:00 AM – 8:00 PM</strong>
         </div>
 
         <div class="hours-row">
           <span>Sunday</span>
-          <strong>12:00 PM – 9:00 PM</strong>
+          <strong>12:00 PM – 6:00 PM</strong>
         </div>
 
       </div>
 
       <p class="hours-note">
-        These are fictional demonstration hours.
-        Confirm actual opening times before publication.
+        Demo site, not a real business. These are fictional opening hours.
       </p>
 
     </aside>
@@ -806,51 +496,50 @@
 
 
   
-<!-- FOOTER: Final website navigation and restaurant information. -->
+<!-- FOOTER: Final website navigation and salon demo disclaimer. -->
 <footer class="site-footer">
 
   <div class="container footer-content">
 
-    <!-- Restaurant brand and short description. -->
+    <!-- Salon brand and short description. -->
     <div class="footer-brand">
 
       <a href="#home" class="footer-logo">
-        Palm <span>&amp;</span> Pepper
+        Rosewood <span>Studio</span>
       </a>
 
       <p>
-        A celebration of Nigerian flavours,
-        good food and great memories.
+        Hair wash, pedicures, manicures, braids and gele tying
+        in a calm, welcoming salon demo.
       </p>
 
     </div>
 
 
-    <!-- Quick navigation links. -->
+    <!-- Quick navigation links (About removed). -->
     <div class="footer-navigation">
 
       <h3>Explore</h3>
 
       <a href="#home">Home</a>
-      <a href="#about">Our Story</a>
-      <a href="#menu">Our Menu</a>
+      <a href="#services">Services</a>
       <a href="#gallery">Gallery</a>
-      <a href="#contact">Visit Us</a>
+      <a href="#contact">Location &amp; Hours</a>
 
     </div>
 
 
-    <!-- Contact reminder. -->
+    <!-- Contact reminder (arrow removed). -->
     <div class="footer-contact">
 
-      <h3>Come Visit Us</h3>
+      <h3>Location &amp; hours</h3>
 
       <p>Lekki, Lagos, Nigeria</p>
 
-      <p>Sample location for demonstration only.</p>
+      <p>Demo site, not a real business.</p>
 
       <a href="#contact">
-        View Contact Details &rarr;
+        View contact details
       </a>
 
     </div>
@@ -858,19 +547,18 @@
   </div>
 
 
-  <!-- Bottom copyright section. -->
+  <!-- Bottom copyright section with explicit demo label. -->
   <div class="footer-bottom">
 
     <div class="container">
 
       <p>
         &copy; <span id="currentYear">2026</span>
-        Palm &amp; Pepper. All rights reserved.
+        Rosewood Studio. All rights reserved.
       </p>
 
       <p>
-        Fictional restaurant website concept.
-        Sample details are for demonstration purposes.
+        Demo site, not a real business.
       </p>
 
     </div>

@@ -1,7 +1,7 @@
 
 // ========================================
-// PALM & PEPPER
-// DAY 37: NAVIGATION AND MENU FILTERS
+// ROSEWOOD STUDIO
+// MOBILE NAVIGATION, WHATSAPP & YEAR
 // ========================================
 
 
@@ -90,111 +90,21 @@ if (menuToggle && siteNav) {
 
 
 // ========================================
-// 2. MENU CATEGORY FILTERS
+// 2. CONFIRM THE JAVASCRIPT IS CONNECTED
+// (Menu category filter code removed because services are now a simple list.)
 // ========================================
 
-// Select all menu filter buttons.
-const menuFilterButtons =
-  document.querySelectorAll(".menu-filter");
-
-// Select all food cards.
-const menuCards =
-  document.querySelectorAll(".menu-card");
-
-// Select the text that reports the number of visible items.
-const menuStatus =
-  document.querySelector("#menuStatus");
-
-
-// Only set up filtering if buttons and cards exist.
-if (menuFilterButtons.length > 0 && menuCards.length > 0) {
-
-  // Give every filter button a click event.
-  menuFilterButtons.forEach((button) => {
-
-    button.addEventListener("click", () => {
-
-      // Read the category from the clicked button.
-      const selectedFilter = button.dataset.filter;
-
-      // Keep track of how many cards are displayed.
-      let visibleCount = 0;
-
-
-      // Update which filter button looks selected.
-      menuFilterButtons.forEach((filterButton) => {
-
-        const isSelected = filterButton === button;
-
-        // Apply or remove the active styling.
-        filterButton.classList.toggle("is-active", isSelected);
-
-        // Communicate the selected state accessibly.
-        filterButton.setAttribute(
-          "aria-pressed",
-          String(isSelected)
-        );
-
-      });
-
-
-      // Check every menu card.
-      menuCards.forEach((card) => {
-
-        // Read the category assigned to this card.
-        const category = card.dataset.category;
-
-        // Show all cards when "all" is selected.
-        // Otherwise, show only matching categories.
-        const shouldShow =
-          selectedFilter === "all" ||
-          category === selectedFilter;
-
-        // The hidden property controls whether the card displays.
-        card.hidden = !shouldShow;
-
-        // Count only visible cards.
-        if (shouldShow) {
-          visibleCount++;
-        }
-
-      });
-
-
-      // Update the number of items currently displayed.
-      if (menuStatus) {
-
-        menuStatus.textContent =
-          `Showing ${visibleCount} menu item${visibleCount === 1 ? "" : "s"}.`;
-
-      }
-
-    });
-
-  });
-
-}
+console.log("Rosewood Studio demo site is running.");
 
 
 // ========================================
-// 3. CONFIRM THE JAVASCRIPT IS CONNECTED
+// 3. WHATSAPP CONTACT
 // ========================================
 
-console.log("Palm & Pepper website is running successfully!");
-
-
-// ========================================
-// WHATSAPP CONTACT
-// ========================================
-
-// Enter the restaurant's approved WhatsApp number here.
-// Use international format with digits only.
-// Example format: 2348012345678
-//
-// Leave empty until a real, authorised contact number
-// is available. Do not invent or use a stranger's number.
-
-const restaurantWhatsAppNumber = "";
+// Keep empty for the demo site.
+// When adapting for a real salon, enter an approved WhatsApp number
+// using international format with digits only (e.g. 2348012345678).
+const salonWhatsAppNumber = "";
 
 
 // Select every WhatsApp link on the website.
@@ -203,15 +113,15 @@ const whatsappLinks = document.querySelectorAll(
 );
 
 
-// Prepare the message visitors will send.
+// Prepare the enquiry message for Rosewood Studio.
 const whatsappMessage = encodeURIComponent(
-  "Hello Palm & Pepper, I would like to make an enquiry."
+  "Hello Rosewood Studio, I would like to make an enquiry."
 );
 
 
 // Check whether a valid phone number has been configured.
 const isValidWhatsAppNumber =
-  /^\d{10,15}$/.test(restaurantWhatsAppNumber);
+  /^\d{10,15}$/.test(salonWhatsAppNumber);
 
 
 // Set up every WhatsApp button.
@@ -221,7 +131,7 @@ whatsappLinks.forEach((link) => {
 
     // Build the WhatsApp link using the configured number.
     link.href =
-      `https://wa.me/${restaurantWhatsAppNumber}?text=${whatsappMessage}`;
+      `https://wa.me/${salonWhatsAppNumber}?text=${whatsappMessage}`;
 
     // Open WhatsApp in a new tab.
     link.target = "_blank";
